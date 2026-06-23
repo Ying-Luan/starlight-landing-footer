@@ -1,8 +1,9 @@
 ---
 import Default from "@astrojs/starlight/components/Footer.astro";
+import { isLandingPage } from "../libs/landing";
 
-const id = Astro.locals.starlightRoute.id ?? "";
-const isHomepage = id === "" || id === "zh-cn";
+const { id, locale } = Astro.locals.starlightRoute;
+const isHomepage = isLandingPage(id, locale);
 ---
 
 {
