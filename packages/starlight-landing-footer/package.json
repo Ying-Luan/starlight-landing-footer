@@ -1,0 +1,22 @@
+{
+  "name": "starlight-landing-footer",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.40.0",
+    "astro": "^6.4.8"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": "^0.40.0"
+  }
+}
