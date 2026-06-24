@@ -1,16 +1,25 @@
 ---
 import Default from "@astrojs/starlight/components/Footer.astro";
-import { isLandingPage } from "../libs/landing";
+
+import {
+  DEFAULT_FOOTER_CONTENT,
+  getCustomContent,
+  isLandingPage,
+} from "../libs/landing";
 
 const { id, locale } = Astro.locals.starlightRoute;
+const customContent = getCustomContent();
 const isHomepage = isLandingPage(id, locale);
 ---
 
 {
   isHomepage ? (
     <footer class="slf-footer">
-      Powered by 🌟{" "}
-      <a href="https://starlight.astro.build/">Astro's Starlight</a>
+      {customContent ? (
+        customContent.map((line) => <p set:html={line} />)
+      ) : (
+        <p set:html={DEFAULT_FOOTER_CONTENT} />
+      )}
     </footer>
   ) : (
     <Default>

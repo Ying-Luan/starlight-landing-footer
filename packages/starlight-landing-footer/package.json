@@ -1,13 +1,22 @@
 {
   "name": "starlight-landing-footer",
   "version": "1.0.0",
-  "description": "",
+  "description": "Starlight plugin that provides a quick and easy way to define a custom footer on landing pages",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "starlight",
+    "footer",
+    "landing",
+    "astro"
+  ],
+  "author": "Ying Luan",
+  "license": "MIT",
+  "files": [
+    "src/",
+    "README.md"
+  ],
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
@@ -18,5 +27,12 @@
   },
   "peerDependencies": {
     "@astrojs/starlight": "^0.40.0"
-  }
+  },
+  "homepage": "https://github.com/Ying-Luan/starlight-landing-footer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ying-Luan/starlight-landing-footer.git",
+    "directory": "packages/starlight-landing-footer"
+  },
+  "bugs": "https://github.com/Ying-Luan/starlight-landing-footer/issues"
 }

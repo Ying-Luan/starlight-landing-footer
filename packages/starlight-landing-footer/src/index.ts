@@ -1,16 +1,33 @@
-import { fileURLToPath } from 'node:url'
-import type { StarlightPlugin } from "@astrojs/starlight/types"
+/**
+ * Starlight Landing Footer plugin entry
+ *
+ * @packageDocumentation
+ */
 
-import { setCustomIsLandingPageFn } from './libs/landing'
+import { fileURLToPath } from 'node:url'
+
+import type { StarlightPlugin } from '@astrojs/starlight/types'
+
+import { DEFAULT_FOOTER_CONTENT, setCustomContent, setCustomIsLandingPageFn } from './libs/landing'
 import type { LandingFooterOptions } from './types'
 
-export default function starlightLandingFooter(options: LandingFooterOptions = {}): StarlightPlugin {
-  if (options.isLandingPageFn) setCustomIsLandingPageFn(options.isLandingPageFn)
-
+/**
+ * Starlight Landing Footer plugin
+ *
+ * @param options - Plugin options
+ *
+ * @returns A Starlight plugin object
+ */
+export default function starlightLandingFooter(
+  options: LandingFooterOptions = {}
+): StarlightPlugin {
   return {
     name: 'starlight-landing-footer',
     hooks: {
       'config:setup': ({ config, updateConfig }) => {
+        if (options.isLandingPageFn) setCustomIsLandingPageFn(options.isLandingPageFn)
+        setCustomContent(options.content ?? [DEFAULT_FOOTER_CONTENT])
+
         updateConfig({
           components: {
             ...config.components,
@@ -21,3 +38,5 @@ export default function starlightLandingFooter(options: LandingFooterOptions = {
     }
   }
 }
+
+export { DEFAULT_FOOTER_CONTENT }

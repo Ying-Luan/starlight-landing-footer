@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
-import starlightLandingFooter from 'starlight-landing-footer';
+import starlightLandingFooter, { DEFAULT_FOOTER_CONTENT } from 'starlight-landing-footer';
 
 // https://astro.build/config
 export default defineConfig({
@@ -25,6 +25,16 @@ export default defineConfig({
 			],
 			customCss: ['./src/styles/global.css'],
 			plugins: [starlightLandingFooter()],
+			// plugins: [starlightLandingFooter({
+			// 	isLandingPageFn: (id) => id === '',
+			// })],
+			// plugins: [starlightLandingFooter({
+			// 	content: [
+			// 		'Up',
+			// 		DEFAULT_FOOTER_CONTENT,
+			// 		'Down'
+			// 	],
+			// })],
 		}),
 	],
 	vite: {
