@@ -1,6 +1,6 @@
 {
   "name": "starlight-landing-footer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Starlight plugin that provides a quick and easy way to define a custom footer on landing pages",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -22,16 +22,16 @@
     ".": "./src/index.ts"
   },
   "devDependencies": {
-    "@astrojs/starlight": "^0.40.0",
-    "astro": "^6.4.8"
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1"
   },
   "peerDependencies": {
-    "@astrojs/starlight": "^0.40.0"
+    "@astrojs/starlight": ">=0.40.0"
   },
   "homepage": "https://github.com/Ying-Luan/starlight-landing-footer",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Ying-Luan/starlight-landing-footer.git",
+    "url": "git+https://github.com/Ying-Luan/starlight-landing-footer.git",
     "directory": "packages/starlight-landing-footer"
   },
   "bugs": "https://github.com/Ying-Luan/starlight-landing-footer/issues"
